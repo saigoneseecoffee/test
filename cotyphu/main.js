@@ -125,12 +125,12 @@ const cash = (id, a) => { const p = V && R.P(V, id); if (p && p.cash != null) { 
 
 /* ───────── giao diện ───────── */
 const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, IC = { map: svg('<path d="M3 3h18v18H3zM8 3v18M16 3v18M3 8h18M3 16h18"/>'), eye: svg('<circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>'), chat: svg('<path d="M4 4h16v12H11l-5 4v-4H4z"/>'), menu: svg('<path d="M4 6h16M4 12h16M4 18h16"/>') };
-const btn = (a, t, c = '', x = '') => `<button data-a="${a}" class="${c}" ${x}>${t}</button>`, sw = i => `<i class="sw" style="background:${TILES[i].g ? GROUPS[TILES[i].g].c : TILES[i].k === 'ga' ? '#8f98a3' : '#b7d36a'}"></i>`;
+const btn = (a, t, c = '', x = '') => `<button data-a="${a}" class="${c}" ${x}>${t}</button>`, sw = i => `<i class="sw" style="background:${TILES[i].g ? GROUPS[TILES[i].g].c : TILES[i].k === 'ga' ? '#c9281f' : '#3d9bd6'}"></i>`;
 const mine = () => V && R.P(V, me), left = () => V?.dl ? Math.max(0, V.dl + (host ? 0 : off) - Date.now()) : 0;
 let html = {}; const put = (id, h) => { if (html[id] !== h) { html[id] = h; $(id).innerHTML = h; } };
 function players() {
   if (!V || V.phase === 'lobby') return put('#pl', ''); const c = V.phase === 'over' ? null : R.cur(V).id;
-  put('#pl', V.players.map(p => `<button class="p ${p.id === c ? 'on' : ''} ${p.out ? 'dead' : p.on ? '' : 'off'}" data-a="who" data-i="${esc(p.id)}"><img src="${av[p.ch]}" alt=""><i>${p.id === me ? 'Bạn' : esc(p.name)}</i><b>${p.out ? 'Phá sản' : money(p.cash)}</b>${p.out ? '' : !p.on ? '<u>vắng</u>' : p.jail ? '<u>kẹt xe</u>' : ''}</button>`).join(''));
+  put('#pl', V.players.map(p => `<button class="p ${p.id === c ? 'on' : ''} ${p.out ? 'dead' : p.on ? '' : 'off'}" data-a="who" data-i="${esc(p.id)}"><img src="${av[p.ch]}" alt=""><i>${p.id === me ? 'Bạn' : esc(p.name.replace(' (máy)', ''))}</i><b>${p.out ? 'Phá sản' : money(p.cash)}</b>${p.out ? '' : !p.on ? '<u>vắng</u>' : p.jail ? '<u>kẹt xe</u>' : ''}</button>`).join(''));
 }
 function render() {
   if (!board) return; players(); home(); panel(); modal(); const t = board.auto; put('#tools', V && V.phase !== 'lobby' ? `${btn('view', board.ov ? IC.eye : IC.map, '', `aria-label="${board.ov ? 'Nhìn theo quân cờ' : 'Nhìn toàn bàn'}"`)}${btn('chat', IC.chat, unread ? 'n' : '', 'aria-label="Trò chuyện và nhật ký"')}${btn('menu', IC.menu, '', 'aria-label="Menu"')}` : '');
@@ -230,7 +230,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) { hi
 document.addEventListener('gesturestart', e => e.preventDefault());
 
 (async () => {
-  try { await Promise.race([Promise.all([document.fonts.load('800 40px "Baloo 2"', 'Đấu giá ồữ'), document.fonts.load('700 20px "Baloo 2"', 'Đấu giá')]), zz(3500)]); } catch { }
+  try { await Promise.race([Promise.all([document.fonts.load('400 40px "Yeseva One"', 'Bão tuyết Kẹt xe'), document.fonts.load('800 40px "Be Vietnam Pro"', 'Cơ hội Đóng thuế')]), zz(3500)]); } catch { }
   try { av = avatars(); board = new Board($('#cv')); } catch (e) { console.error(e); $('#home').innerHTML = '<div class="c"><b>Trình duyệt này không mở được đồ hoạ 3D. Thử Safari hoặc Chrome bản mới nhé.</b></div>'; return; }
   board.auto = true; board.ontile = i => { if (V && V.phase !== 'lobby') openSheet({ k: 'tile', i }); }; board.onfree = () => { if (html.free !== board.ov) { html.free = board.ov; render(); } };
   window.game = { get state() { return V; }, get real() { return S; }, get host() { return host; }, get busy() { return running; }, board, me, send };
