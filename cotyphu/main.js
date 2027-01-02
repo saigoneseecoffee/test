@@ -1,6 +1,6 @@
-import * as R from './rules.js';
-import { Board, avatars, PCOL, CHARS } from './scene.js';
-import { Net } from './net.js';
+import * as R from './rules.js?v=2';
+import { Board, avatars, PCOL, CHARS } from './scene.js?v=2';
+import { Net } from './net.js?v=2';
 const { TILES, GROUPS } = R, $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt() + ';'), money = n => (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US');
 const ls = { get(k) { try { return JSON.parse(localStorage.getItem('tpb.' + k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem('tpb.' + k, JSON.stringify(v)); } catch { } } };
 const rid = n => [...crypto.getRandomValues(new Uint8Array(n))].map(b => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[b % 31]).join('');
